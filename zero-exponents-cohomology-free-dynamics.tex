@@ -1,0 +1,374 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,array,booktabs,microtype}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks,pdftitle={Zero Lyapunov exponents for cohomology-free maps and flows},pdfauthor={Joshua Paik and Yitzchak Shmalo}]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\title{Zero Lyapunov exponents for cohomology-free maps and flows}
+\author{Joshua Paik\thanks{Independent researcher.} \and Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and
+the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem,
+Israel. Work done while in research partnership with Axia (BRAG Research Partnership).
+\texttt{yitzchak.shmalo@mail.huji.ac.il}}}
+\date{December 2026}
+\pdflinkmargin=0pt
+\begin{document}
+\maketitle
+\begin{abstract}
+A cohomology-free diffeomorphism or flow has zero topological entropy, and all Lyapunov exponents of its invariant volume vanish. We give a short proof that still works when the transfer of each smooth function is only H\"older continuous, with an exponent that may depend on the function. A segment with given endpoints must visit a neighborhood of every point on any other segment with nearly the same endpoints. The visits can be recorded in any order. At fixed resolution the logarithm of the number of distinguishable segments of length $N$ is at most a constant times $\sqrt{N\log(2N)}$. With the full cohomological equation we recover the order and obtain a polynomial bound on the number itself. Zero entropy and zero exponents also follow without the cohomological equation, from a bound on the difference of the sums over two orbit segments of the same length by a function of the distances between their endpoints, provided that this function tends to zero faster than every power of the reciprocal logarithm.
+\end{abstract}
+
+\section{The question}\label{sec:intro}
+
+How much of a long orbit segment can be recovered from its endpoints? A sum of a coboundary depends only on the endpoints. If we can do this for a bump function near each point of the segment, we can tell which small balls the segment visited. We may have forgotten the order of every visit. That much information still suffices to rule out positive entropy.
+
+\leavevmode\phantomsection\label{n:system}Let $M$ be a closed connected smooth manifold of positive dimension $d$, with Riemannian distance $\operatorname{dist}$ and normalized Riemannian volume $m$. Write $F^t$ for the iterates of a smooth diffeomorphism or for a smooth flow on $M$. In the first case time is integral and in the second it is real. We use $F=F^1$ for the time-one map in either case.
+\leavevmode\phantomsection\label{n:sums}For a smooth real function $g$ and a positive time $T$, set
+\begin{equation}\label{eq:sums}
+ S_Tg(x)=
+ \begin{cases}
+ \displaystyle\sum_{j=0}^{T-1}g(F^jx)&\text{for a diffeomorphism},\\
+ \displaystyle\int_0^T g(F^tx)\,dt&\text{for a flow}.
+ \end{cases}
+\end{equation}
+Here $x$ is a point of $M$. \phantomsection\label{n:co}Write $F^T x$ for the other endpoint. The system is \emph{cohomology-free} if every such $g$ admits a real constant $c_g$ and a smooth real function $u_g$, called its transfer, such that
+\begin{equation}\label{eq:co}
+ S_Tg(x)=Tc_g+u_g(F^T x)-u_g(x)
+ \qquad(x\in M,\ T>0).
+\end{equation}
+For a flow this is the integrated form of the cohomological equation along the generating vector field. For the relation to Katok's conjecture on cohomology-free systems see~\cite{Fo,RH}.
+
+\begin{theorem}\label{thm:main}
+\leavevmode\phantomsection\label{n:invariant}Assume that every smooth $g$ satisfies \eqref{eq:co} for some constant $c_g$ and some H\"older continuous transfer $u_g$, whose exponent may depend on $g$. Then the system has a unique invariant probability $\mu$, with a strictly positive H\"older continuous density relative to $m$. The map $F$ has zero topological entropy and all Lyapunov exponents vanish $\mu$-almost everywhere. Moreover,
+\begin{equation}\label{eq:growth}
+ \lim_{|t|\to\infty}\frac{1}{|t|}
+ \log\sup_{x\in M}\norm{D F^t(x)}=0 .
+\end{equation}
+For a cohomology-free system the invariant density is smooth.
+\end{theorem}
+
+For a flow, uniqueness refers to measures invariant under all times. Its time-one map need not be uniquely ergodic. \phantomsection\label{n:norm}In \eqref{eq:growth}, $D F^t(x)$ is the derivative at $x$ and $\norm{\cdot}$ denotes its Riemannian operator norm. Lyapunov exponents are the almost sure exponential growth rates of the singular values, counted with multiplicity. For a flow one can use integer times because derivatives over bounded times and their inverses are uniformly bounded.
+
+A statement of zero entropy for cohomology-free diffeomorphisms of tori appears in~\cite{dS}. The smooth conclusion appears in our paper on endpoint estimates and Katok's conjecture~\cite{PS}. There the order of visits is recovered and the distance at matching times has a polynomial bound. Here we allow the loss of differentiability in the transfer, and prove the entropy bound without matching times. The proof by counting visits needs just the difference estimate \eqref{eq:nonuniform}. In \cref{sec:match} we show that the full cohomological equation gives a polynomial bound even with these weaker transfers. By \cref{cor:mod}, the difference estimate alone, with a much weaker modulus of continuity, already gives a unique invariant probability with a continuous positive density, zero entropy and zero exponents.
+
+\section{Counting segments from a list of visits}\label{sec:count}
+
+\leavevmode\phantomsection\label{n:endpoints}For $x,y\in M$ and a positive integer $N$, the points $F^Nx$ and $F^Ny$ are the final endpoints. Consider the endpoint error $E_N(x,y)$ and the orbit distance $d_N(x,y)$ given by
+\begin{align}
+ E_N(x,y)&=\max\{\operatorname{dist}(x,y),\operatorname{dist}(F^Nx,F^Ny)\},\label{eq:E}\\
+ d_N(x,y)&=\max_{j=0,\ldots,N-1}\operatorname{dist}(F^jx,F^jy).\label{eq:d}
+\end{align}
+\leavevmode\phantomsection\label{n:sep}For $\varepsilon>0$ write $s_N(\varepsilon)$ for the largest cardinality of a set whose distinct points are at $d_N$-distance at least $\varepsilon$. Our convention for topological entropy is
+\begin{equation}\label{eq:entropy}
+ h_{\rm top}(F)=\lim_{\varepsilon\downarrow0}
+  \limsup_{N\to\infty}N^{-1}\log s_N(\varepsilon).
+\end{equation}
+All logarithms are natural.
+
+\begin{proposition}\label{prop:count}
+\leavevmode\phantomsection\label{n:vary}Suppose that for each smooth $g$ there exist numbers $A_g>0$ and $\alpha_g>0$ with
+\begin{equation}\label{eq:nonuniform}
+ |S_Ng(x)-S_Ng(y)|\le A_g E_N(x,y)^{\alpha_g}
+ \qquad (x,y\in M,\ N\ge 1).
+\end{equation}
+\leavevmode\phantomsection\label{n:Ceps}Then for every $\varepsilon>0$ there is a constant $C_\varepsilon$ such that
+\begin{equation}\label{eq:count}
+ \log s_N(\varepsilon)\le C_\varepsilon\sqrt{N\log(2N)}
+ \qquad(N\ge1).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{One estimate for all the test functions.}
+\leavevmode\phantomsection\label{n:norms}We use the space $C^\infty(M)$ of smooth real functions with its usual complete metrizable topology. Fix increasing norms $\norm{\cdot}_{C^r}$ measuring derivatives through order $r$ in a finite collection of charts on compact subsets whose interiors cover $M$.
+For each positive integer $k$, the set on which \eqref{eq:nonuniform} holds with $A_g=k$ and $\alpha_g=1/k$ is closed, since each inequality with $x,y,N$ fixed is closed. These sets cover $C^\infty(M)$. Indeed, $E_N$ is bounded by the diameter of $M$. For any given $A_g,\alpha_g$, taking $k$ large enough makes $A_g E_N^{\alpha_g}\le k E_N^{1/k}$ throughout that bounded interval. The Baire category theorem gives one containing a ball in some $C^r$ norm. For a function in the ball and for its center, apply the bound with the same $x,y,N$. By linearity, the difference of these functions satisfies the bound with twice the constant. Rescale this neighborhood of zero. \phantomsection\label{n:uniform}This gives constants $C,\alpha>0$ and an integer $r\ge 1$ such that
+\begin{equation}\label{eq:uniform}
+ |S_Ng(x)-S_Ng(y)|\le C\norm{g}_{C^r} E_N(x,y)^\alpha .
+\end{equation}
+Constants denoted by $C$ may increase below. A subscript indicates an additional dependence. We use $c$ for positive lower bounds that may decrease.
+
+\emph{The trace.}
+\leavevmode\phantomsection\label{n:trace}Write $\Gamma_N(x)$ for the points $F^tx$ with $0\le t<N$ at the allowed times. We claim that for some fixed $c>0$ and every sufficiently small $\rho>0$,
+\begin{equation}\label{eq:trace}
+ E_N(x,y)^\alpha\le c\rho^{r+1}
+ \quad\Longrightarrow\quad
+ \operatorname{dist}(z,\Gamma_N(x))<\rho
+ \quad\text{for all }z\in\Gamma_N(y).
+\end{equation}
+Indeed, take a smooth function between zero and one supported in the open ball of radius $\rho$ about $z$, equal to one on the ball of radius $\rho/2$. Its $C^r$ norm can be bounded by $C\rho^{-r}$ by scaling in local coordinates, uniformly in $z$. If the first segment misses the larger ball its sum is zero. On the second segment the sum for a map is at least one. \phantomsection\label{n:speed}For a flow, take $V\ge1$ bounding the speed. The integral is at least $\rho/(2V)$ since on one side of the visit there is that much time in the smaller ball. Both cases contradict \eqref{eq:uniform} for sufficiently small $c$.
+
+\emph{The order of the visits.}
+\leavevmode\phantomsection\label{n:block}Fix a small $\varepsilon>0$ and an integer block length $1\le L\le N$. Set $B=\max\{2,\Lip(F)\}$, where $\Lip$ denotes the Lipschitz constant. Choose
+\begin{equation}\label{eq:scale}
+ \rho=\frac{\varepsilon}{8}B^{-L},
+ \qquad \delta=(c\rho^{r+1})^{1/\alpha}.
+\end{equation}
+A compact $d$-manifold has a cover by at most $C\delta^{-d}$ sets of diameter at most $\delta$, by covering in charts. Assign each pair $(y,F^Ny)$ to one product of two such sets. There are at most $C^2\delta^{-2d}$ choices. In each nonempty class fix a reference point $x$.
+
+\leavevmode\phantomsection\label{n:blocks}Split $0,\ldots,N-1$ into $\lceil N/L\rceil$ consecutive blocks of length $L$, except possibly for the last one. At the first time $a$ of each block, \eqref{eq:trace} gives a time $t$ on the reference segment with $\operatorname{dist}(F^ay,F^tx)<\rho$. Hence
+\begin{equation}\label{eq:shadow}
+ \operatorname{dist}(F^{a+j}y,F^{t+j}x)<B^j\rho\le\varepsilon/8
+ \qquad(0\le j<L).
+\end{equation}
+The reference orbit can continue past time $N$. Each block can start at a different reference time, even earlier than the time chosen for the preceding block.
+
+For a map, record $t$ itself. For a flow, round $t$ down to a multiple of $\varepsilon/(8V)$ and record that multiple. The rounding costs at most $\varepsilon/8$ at \emph{every} step of the block, since the two points being compared after rounding are on the same orbit with the same time difference. In both cases there are at most $C_\varepsilon N$ choices per block. Two points with the same endpoint class and the same record have $d_N$-distance at most $\varepsilon/2$. Consequently
+\begin{equation}\label{eq:code}
+ \log s_N(\varepsilon)
+ \le C_\varepsilon(1+L)+\lceil N/L\rceil\log(C_\varepsilon N).
+\end{equation}
+Use $L=\lceil\sqrt{N\log(2N)}\rceil$ to obtain \eqref{eq:count}; here $L\le N$ because $\log(2N)\le N$. Monotonicity in $\varepsilon$ gives the bound for all larger $\varepsilon$.
+\end{proof}
+
+\subsection*{A weaker modulus of continuity}
+
+The square-root bound uses H\"older exponents. For zero entropy alone much less is needed.
+
+\begin{proposition}\label{prop:mod}
+\leavevmode\phantomsection\label{n:modulus}Let $\omega\ge0$ be a nondecreasing function on $(0,\infty)$ such that $\omega(t)(\log(1/t))^K\to0$ as $t\downarrow0$ for every $K>0$. Suppose that for each smooth $g$ there is $A_g$ with
+\[
+ |S_Ng(x)-S_Ng(y)|\le A_g\,\omega\big(E_N(x,y)\big)
+ \qquad(x\ne y,\ N\ge1).
+\]
+Then $h_{\rm top}(F)=0$.
+\end{proposition}
+
+\begin{proof}
+The sets of smooth $g$ for which the inequality holds with $A_g=k$ are closed and cover $C^\infty(M)$. As in the proof of \cref{prop:count}, this gives constants $C$ and $r\ge1$ with $|S_Ng(x)-S_Ng(y)|\le C\norm{g}_{C^r}\omega(E_N(x,y))$. The same bump functions show that $\Gamma_N(y)$ lies within distance $\rho$ of $\Gamma_N(x)$ whenever $\rho$ is small and $\omega(E_N(x,y))\le c\rho^{r+1}$.
+
+\leavevmode\phantomsection\label{n:Lambda}Fix a small $\varepsilon>0$, a small $\eta>0$ and a large $\Lambda$. Take $L=\lceil\Lambda\log N\rceil$, $\rho=\varepsilon B^{-L}/8$ and $\delta=e^{-\eta N}$. Here $\rho\ge c_\varepsilon N^{-\Lambda\log B}$, so the assumption on $\omega$ gives $\omega(\delta)\le c\rho^{r+1}$ for all large $N$. Cover $M$ by at most $C\delta^{-d}$ sets of diameter at most $\delta$ and repeat the endpoint classes and records of the proof of \cref{prop:count}. This gives
+\[
+ \log s_N(\varepsilon)\le C+2d\eta N+\lceil N/L\rceil\log(C_\varepsilon N),
+\]
+and therefore $\limsup_{N\to\infty}N^{-1}\log s_N(\varepsilon)\le 2d\eta+1/\Lambda$. Now let $\eta\downarrow0$ and $\Lambda\to\infty$.
+\end{proof}
+
+\begin{corollary}\label{cor:mod}
+Let $\omega$ be as in \cref{prop:mod} and suppose that for each smooth $g$ there is $A_g$ with
+\[
+ |S_Ng(x)-S_Ng(y)|\le A_g\,\omega\big(E_N(x,y)\big)
+ \qquad(x\ne y,\ N\ge1).
+\]
+Then the system has a unique invariant probability $\mu$, with a continuous positive density relative to $m$. The map $F$ has zero topological entropy, all Lyapunov exponents vanish $\mu$-almost everywhere, and \eqref{eq:growth} holds. Moreover, every smooth $g$ satisfies \eqref{eq:co} with a constant $c_g$ and a continuous transfer $u_g$.
+\end{corollary}
+
+\begin{proof}
+\Cref{prop:mod} gives $h_{\rm top}(F)=0$. \leavevmode\phantomsection\label{n:Kg}Let $\operatorname{diam}M$ be the diameter of $M$ and put $K_g=A_g\,\omega(\operatorname{diam}M)$. Since $E_N(x,y)\le\operatorname{diam}M$, we have $|S_Ng(x)-S_Ng(y)|\le K_g$ for all $x,y$ and $N\ge1$. The maximum of $S_Ng$ over $M$ is subadditive in $N$, the minimum is superadditive, and they differ by at most $K_g$. Hence there is a constant $c_g$ with $\min_M S_Ng\le Nc_g\le\max_M S_Ng$ for every $N$, and therefore
+\[
+ |S_Ng(x)-Nc_g|\le K_g \qquad(x\in M,\ N\ge1).
+\]
+Consequently every probability invariant under all allowed times integrates $g$ to $c_g$, so there is at most one such probability.
+
+Now take $g=\log J_1$ for a map and $g=\operatorname{div}_m X$ for a flow, with the notation of \cref{sec:proof}, so that $S_Ng=\log J_N$. Since $\int_M J_N\,dm=1$, the last bound gives $c_g=0$ and then $|\log J_N|\le K_g$. The Jacobians over times of length at most one are bounded, so the densities of the push-forwards of $m$ at all nonnegative times are bounded above and below by positive constants. A weak limit of their time averages is an invariant probability $\mu$ whose density has the same property. Thus $\mu$ exists, is unique and is positive on open sets, and the system is minimal. For every smooth $g$ the differences $S_Tg-Tc_g$ are bounded uniformly in $T>0$, and the Gottschalk--Hedlund theorem~\cite{GH} gives a continuous $u_g$ satisfying \eqref{eq:co}. For the Jacobian or divergence function this $u_g$ satisfies \eqref{eq:mu}, so the density of $\mu$ is continuous and positive. The exponents and \eqref{eq:growth} are treated as in the proof of \cref{thm:main}.
+\end{proof}
+
+In particular these conclusions hold if every smooth $g$ satisfies \eqref{eq:co} with a transfer such that $|u_g(x)-u_g(y)|\le A_g\,\omega(\operatorname{dist}(x,y))$ for $x\ne y$. One example is $\omega(t)=\exp(-(\log\log(1/t))^2)$ for small $t$. Every H\"older function satisfies such a bound with $\omega(t)=\exp(-\sqrt{\log(1/t)})$ near zero, so the zero exponents in \cref{thm:main} are also a case of \cref{cor:mod}.
+
+\section{Invariant volume and the derivative}\label{sec:proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Subtract \eqref{eq:co} at two points. The constant term cancels and the two endpoint differences of $u_g$ give \eqref{eq:nonuniform}. \Cref{prop:count} and \eqref{eq:entropy} imply $h_{\rm top}(F)=0$.
+
+\leavevmode\phantomsection\label{n:jac}Let $J_t$ denote the positive volume Jacobian of $F^t$ for $m$. For a map use $g=\log J_1$. For a flow with generating vector field $X$ use $g=\operatorname{div}_m X$, the divergence for this volume. The chain rule in the first case and the Jacobian differential equation in the second give
+\begin{equation}\label{eq:jac}
+ J_t(x)=\exp(S_tg(x))=\exp\big(tc_g+u_g(F^t x)-u_g(x)\big)
+ \qquad(t>0).
+\end{equation}
+Since $\int_M J_t\,dm=1$ and $u_g$ is bounded, letting $t$ tend to infinity gives $c_g=0$. It follows by change of variables that
+\begin{equation}\label{eq:mu}
+ d\mu=\frac{\exp(-u_g)}{\int_M\exp(-u_g)\,dm}\,dm
+\end{equation}
+is invariant. Its density has the asserted regularity. By \eqref{eq:co}, every invariant probability integrates each smooth function to its constant in that equation. Smooth functions are dense in the continuous functions, so the invariant probability is unique.
+
+\leavevmode\phantomsection\label{n:pesin}We use $F^{-1}$ for the inverse time-one map. The measure entropy $h_\mu(F)$ is at most the topological entropy. Pesin's entropy formula~\cite{P,M,LS} applied to the time-one map with the absolutely continuous probability $\mu$ gives, without requiring ergodicity of that map,
+\begin{equation}\label{eq:pesin}
+ 0=h_\mu(F)=\int_M\sum_{i=1}^d\max\{0,\lambda_i(x)\}\,d\mu(x),
+\end{equation}
+where $\lambda_i(x)$ are the Lyapunov exponents of $F$. It follows that at almost every point all exponents are nonpositive. Applying the same formula to $F^{-1}$, which has the same entropy and the opposite exponents, rules out negative ones as well.
+
+\leavevmode\phantomsection\label{n:growth}For $t\ge0$ put $b_t(x)=\log\norm{D F^t(x)}$. These functions are continuous and satisfy
+\begin{equation}\label{eq:sub}
+ b_{t+s}(x)\le b_t(x)+b_s(F^tx) \qquad(s,t\ge0).
+\end{equation}
+The ratios $b_t/t$ for $t\ge1$ are uniformly bounded, by applying the chain rule to unit steps of the map and its inverse and using compactness for times of length at most one. They tend to zero almost everywhere because the largest Lyapunov exponent is zero. \phantomsection\label{n:pieces}Fix a positive integer $q$. Break a segment of integer length $N\ge 2q$ into successive pieces of length $q$ after an initial piece of length $s<q$, leaving a final piece of length less than $q$. By \eqref{eq:sub} the two end pieces together cost at most $Cq$. Average over $s=0,\ldots,q-1$ for a map and over $0\le s<q$ for a flow. The full pieces have starting times covering the interval from $0$ to $N-q$ once. Extending the average through the last $q$ times changes the bound by at most $Cq$. \phantomsection\label{n:mean}Using $S_N b_q(x)$ for the sum or integral of $b_q$ gives
+\begin{equation}\label{eq:average}
+ \frac{b_N(x)}{N}\le \frac{S_N b_q(x)}{Nq}+\frac{Cq}{N},
+\end{equation}
+where we used the convention of \eqref{eq:sums} for continuous functions. By uniqueness, the time averages of $b_q$ converge uniformly to its integral. Indeed every weak limit of the empirical probabilities, with starting points allowed to vary, is invariant under all allowed times. First let $N$ tend to infinity and then let $q$ tend to infinity. Dominated convergence gives
+\[
+ \limsup_{N\to\infty}\sup_x b_N(x)/N
+ \le \lim_{q\to\infty}q^{-1}\int_M b_q\,d\mu=0 .
+\]
+Almost sure convergence gives the reverse lower bound. For the inverse system the invariant probabilities are the same and the exponents again vanish. Apply the same subadditive argument. Bounded times between integers do not affect the limit, proving \eqref{eq:growth}.
+\end{proof}
+
+\section{When the visits can be put in order}\label{sec:match}
+
+The argument by blocks uses only the difference estimate \eqref{eq:nonuniform}. With the full equation \eqref{eq:co} we can do better. We give the return and matching arguments of~\cite[Section~3]{PS} in the present regularity.
+
+\begin{proposition}\label{prop:poly}
+Under the hypotheses of \cref{thm:main} there are constants \phantomsection\label{n:poly}$P,\beta,C>0$ such that
+\begin{equation}\label{eq:poly}
+ d_N(x,y)\le C(1+N)^P E_N(x,y)^\beta .
+\end{equation}
+for all $x,y\in M$ and $N\ge1$. In particular $s_N(\varepsilon)$ grows at most polynomially in $N$ at each fixed resolution.
+\end{proposition}
+
+\begin{proof}
+The vector field of a flow has no zero. A fixed point would support a second invariant probability. For a flow on a circle, integration of reciprocal speed changes the flow to one of constant speed. This change of coordinates and its inverse are Lipschitz, so $d_N(x,y)\le C E_N(x,y)$ and a fixed cover suffices at every time. In all other cases put \phantomsection\label{n:transverse}$d_0=d$ for a map and $d_0=d-1$ for a flow, so $d_0\ge1$.
+
+By invariance $c_g=\int_M g\,d\mu$. Use the category argument of \cref{prop:count} with \eqref{eq:co} for a single starting point and all positive durations. It applies since the left side in the next inequality is the absolute value of a continuous linear functional of $g$ for each fixed $x,T$. With common $r\ge1$ and $0<\alpha\le1$ we obtain
+\begin{equation}\label{eq:single}
+ |S_Tg(x)-Tc_g|\le C\norm{g}_{C^r}
+             \operatorname{dist}(x,F^T x)^\alpha .
+\end{equation}
+We may take these same $r,\alpha$ in \eqref{eq:uniform} by increasing $r$, decreasing $\alpha$ and adjusting $C$.
+
+For a map set \phantomsection\label{n:tau}$\tau=1$. For a flow, compactness and the absence of zeros give $\tau>0$ with $\operatorname{dist}(x,F^t x)\ge c|t|$ for $|t|\le\tau$, by Taylor expansion in charts. For $\tau\le T\le N+1$ the neighborhood of radius \phantomsection\label{n:radius}$R$ of the segment through time $T$ has volume at most $C(1+N)R^{d_0}$ for small $R$. For a map there are at most $N+2$ points. A flow segment can be covered by $C(1+N/R)$ balls of radius $R$ by the speed bound. Take \phantomsection\label{n:small}$R=c_0(1+N)^{-1/d_0}$ with $c_0$ sufficiently small. A scaled nonnegative bump of radius $R/2$ centered outside the neighborhood has zero sum along that orbit and integral against $\mu$, which is its constant $c_g$, at least $c R^d$ if it is one on the concentric ball of radius $R/4$. Here we used the positive lower density bound in \eqref{eq:mu}. Applying \eqref{eq:single} to this bump gives the lower bound \phantomsection\label{n:gap}$\Delta_N$ for returns, namely
+\begin{equation}\label{eq:return}
+ \operatorname{dist}(x,F^T x)\ge\Delta_N,\qquad
+ \Delta_N=c_1(1+N)^{-(d+r)/(\alpha d_0)}
+\end{equation}
+for a sufficiently small fixed $c_1>0$, since the norm of the bump is at most $C R^{-r}$ and $T\ge\tau$.
+
+Recall $B=\max\{2,\Lip(F)\}$. Set $\beta=\alpha/(r+1)$. We may assume $x\ne y$. In \eqref{eq:trace} use \phantomsection\label{n:matchscale}$\rho=C_1 E_N(x,y)^\beta$ with $C_1$ large enough to ensure $E_N(x,y)^\alpha\le c\rho^{r+1}$ and $\operatorname{dist}(x,y)<\rho$. Suppose first $\rho$ is small and $(1+B)\rho<\Delta_N$. For each $0\le j<N$ choose \phantomsection\label{n:match}$s_j$ in $[0,N)$ at an allowed time with $\operatorname{dist}(F^j y,F^{s_j}x)<\rho$, taking $s_0=0$. The points at times $s_{j+1}$ and $s_j+1$ of the reference orbit are at distance at most $(1+B)\rho$ for $j+1<N$. By \eqref{eq:return} the times coincide for maps. For flows they differ by less than $\tau$, hence by at most $C\rho$. Adding the errors and using the speed bound gives $d_N(x,y)\le C(1+N)\rho$ in both cases.
+
+In the other case $E_N(x,y)^\beta\ge c\Delta_N$ and we use the diameter bound. Thus \eqref{eq:poly} holds with $P=\max\{1,(d+r)/(\alpha d_0)\}$. Covering both endpoints by sets of diameter $(\varepsilon/(2C(1+N)^P))^{1/\beta}$ gives at most $C_\varepsilon(1+N)^{2dP/\beta}$ possible pairs of sets, each with at most one member of a separated family.
+\end{proof}
+
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item Suppose that every smooth $g$ has a continuous transfer $u_g$. Is the topological entropy zero? The argument in the proof of \cref{thm:main} shows that such a system is uniquely ergodic with a positive invariant density, hence strictly ergodic. The answer is therefore yes for diffeomorphisms of surfaces, where positive entropy gives periodic orbits~\cite{K}, and for flows on three-manifolds, where positive entropy and a nowhere zero vector field give closed orbits~\cite{LiSa} (a fixed point would carry the only invariant probability). We ask it for diffeomorphisms in dimension at least three and for flows in dimension at least four. For diffeomorphisms it is a special case of Herman's question whether a strictly ergodic diffeomorphism can have positive topological entropy; see~\cite[Introduction]{BCL}. A closed graph argument gives a common modulus of continuity for the transfers of a bounded family, but with no rate, while the proof of \cref{prop:mod} needs $\omega(e^{-\eta N})$ to be smaller than any power of $N^{-1}$. The same question can be asked for a volume preserving system with transfers in $L^2$, where there is no modulus at all.
+\item Does the difference estimate \eqref{eq:nonuniform} alone force $s_N(\varepsilon)$ to grow at most polynomially? By \cref{cor:mod} it already gives the constants $c_g$ and continuous transfers. The proof of \cref{prop:poly} also uses a H\"older bound for $|S_Tg(x)-Tc_g|$ in terms of $\operatorname{dist}(x,F^Tx)$, which H\"older transfers would give. We do not know whether \eqref{eq:nonuniform} implies such a bound.
+\item Under the hypotheses of \cref{thm:main}, is $\sup_x\norm{DF^N(x)}$ bounded by a power of $N$? The bound \eqref{eq:poly} has an exponent $\beta<1$ and gives nothing as $y\to x$, and the zero Lyapunov exponents give no rate. \leavevmode\phantomsection\label{n:p}For cohomology-free systems, $\int_M\norm{DF^N(x)}^p\,d\mu(x)$ is bounded by a power of $N$ for some $p>0$~\cite[Theorem~1]{PS}.
+\item If every smooth $g$ has a H\"older transfer, must the system be cohomology-free, with smooth transfers? The argument uses the transfers only through their moduli of continuity and gives no gain of regularity.
+\end{enumerate}
+
+\section*{Code and data availability}
+The proof is analytic and uses no data or numerical computation. The paper and its source are available at \url{https://github.com/yspennstate/zero-exponents-cohomology-free-dynamics}. The work used \href{https://github.com/yspennstate/math-brain-public}{Math Brain}, and the \href{https://yspennstate.github.io/math-brain/}{Math Brain research atlas} describes the broader project.
+
+\section*{Acknowledgments}
+
+The authors thank the contributors to Math Brain~\cite{MathBrainPaper,MathBrainRepo} and to the Brain framework~\cite{BrainFramework}.
+
+\section*{Funding}
+
+The research of Y.~Shmalo presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103). Joshua Paik received no funding for this work.
+
+\section*{Declaration of competing interest}
+
+Yitzchak Shmalo holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above. Joshua Paik has nothing to disclose.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+This note is part of a research project on the use of artificial intelligence in mathematics. Joshua Paik proposed giving a separate account of the zero-exponent conclusion of~\cite{PS}. The argument in that paper uses an endpoint estimate for orbit segments, the preservation of an equivalent smooth volume and Pesin's entropy formula. OpenAI Codex and Anthropic Claude helped develop that proof. The declaration in~\cite{PS} describes the work on that paper, including the review by Google Gemini.
+
+For the present note, OpenAI Codex developed the proof by recording a reference time for each short block, the estimate for the number of records, and the extension to H\"older continuous transfers of varying exponents. Codex also proved the statements of \cref{sec:match} by adapting the return argument of~\cite{PS}. Anthropic Claude independently checked these proofs, including the rounding for flows. Claude then formulated and proved \cref{prop:mod} and \cref{cor:mod} and wrote the open problems. No systematic review of the literature for priority was made. The agents assisting with this work used Math Brain within the Brain framework. Codex drafted the other parts of the text, checked the time rounding in the flow argument and the subadditive estimates, and prepared the table of symbols, to which Claude added the entries for its statements. No proof assistant was used. The authors are responsible for the mathematical statements and for decisions on publication.
+
+\begin{thebibliography}{99}
+\bibitem{BCL} F.~B\'eguin, S.~Crovisier and F.~Le~Roux, \emph{Construction of curious minimal uniquely ergodic homeomorphisms on manifolds: the Denjoy--Rees technique}, Ann. Sci. \'Ecole Norm. Sup. (4) 40 (2007), 251--308. \url{https://doi.org/10.1016/j.ansens.2007.01.001}.
+\bibitem{Fo} G.~Forni, \emph{On the Greenfield--Wallach and Katok conjectures}, 2007. \url{https://arxiv.org/abs/0706.3981}.
+\bibitem{dS} N.~M.~dos Santos, \emph{Cohomology-free diffeomorphisms on tori}, 2014, revised 2019. \url{https://arxiv.org/abs/1403.2074}.
+\bibitem{GH} W.~H.~Gottschalk and G.~A.~Hedlund, \emph{Topological Dynamics}, American Mathematical Society Colloquium Publications 36, Providence, 1955.
+\bibitem{K} A.~Katok, \emph{Lyapunov exponents, entropy and periodic orbits for diffeomorphisms}, Publ. Math. IH\'ES 51 (1980), 137--173. \url{https://doi.org/10.1007/BF02684777}.
+\bibitem{LS} F.~Ledrappier and J.-M.~Strelcyn, \emph{A proof of the estimation from below in Pesin's entropy formula}, Ergodic Theory Dynam. Systems 2 (1982), no.~2, 203--219. \url{https://doi.org/10.1017/S0143385700001528}.
+\bibitem{LiSa} Y.~Lima and O.~M.~Sarig, \emph{Symbolic dynamics for three-dimensional flows with positive topological entropy}, J. Eur. Math. Soc. 21 (2019), no.~1, 199--256. \url{https://doi.org/10.4171/JEMS/834}.
+\bibitem{M} R.~Ma\~n\'e, \emph{A proof of Pesin's formula}, Ergodic Theory Dynam. Systems 1 (1981), no.~1, 95--102; errata 3 (1983), 159--160. \url{https://doi.org/10.1017/S0143385700001188}.
+\bibitem{PS} J.~Paik and Y.~Shmalo, \emph{Endpoint estimates for cohomology-free dynamics and Katok's conjecture in dimension four}, 2026. \url{https://doi.org/10.5281/zenodo.25343582}.
+\bibitem{P} Ya.~B.~Pesin, \emph{Characteristic Lyapunov exponents and smooth ergodic theory}, Russian Math. Surveys 32 (1977), no.~4, 55--114. \url{https://doi.org/10.1070/RM1977v032n04ABEH001639}.
+\bibitem{RH} F.~Rodriguez Hertz and J.~Rodriguez Hertz, \emph{Cohomology free systems and the first Betti number}, Discrete Contin. Dyn. Syst. 15 (2006), no.~1, 193--196. \url{https://doi.org/10.3934/dcds.2006.15.193}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, software repository, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}. The source is available at \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain}, software repository, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\end{thebibliography}
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\begingroup
+\small
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.46}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.235\textwidth}>{\raggedright\arraybackslash}p{.49\textwidth}>{\raggedright\arraybackslash}p{.105\textwidth}>{\raggedright\arraybackslash}p{.105\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Defined\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Defined\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$M,\ d$ & Closed manifold and its dimension. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:system]{p.~\pageref*{n:system}}\\
+$\operatorname{dist},\ m$ & Riemannian distance and normalized volume. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:system]{p.~\pageref*{n:system}}\\
+$F^t,\ F$ & Dynamics at time $t$ and at time one. Times are integers for a map and real for a flow. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:system]{p.~\pageref*{n:system}}\\
+$g,\ x,\ T$ & Smooth real observable, initial point and positive duration. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:sums]{p.~\pageref*{n:sums}}\\
+$S_Tg(x)$ & Sum or time integral of $g$ along the orbit. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:sums]{p.~\pageref*{n:sums}}\\
+$j,\ t$ & Index of an iterate and continuous integration variable. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:sums]{p.~\pageref*{n:sums}}\\
+$F^j$ & The time map at the integer summation index. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:sums]{p.~\pageref*{n:sums}}\\
+$F^T x$ & Final endpoint after the positive duration in the cohomological equation. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:co]{p.~\pageref*{n:co}}\\
+$c_g,\ u_g$ & Constant and transfer function in the integrated cohomological equation. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:co]{p.~\pageref*{n:co}}\\
+$\text{Cohomology-free}$ & Solvability of that equation with a smooth transfer for every smooth observable. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:co]{p.~\pageref*{n:co}}\\
+$\mu$ & Unique probability invariant under all allowed times. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:invariant]{p.~\pageref*{n:invariant}}\\
+$\text{H\"older}$ & The oscillation between two points is bounded by a constant times a positive power of their distance. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:invariant]{p.~\pageref*{n:invariant}}\\
+$D F^t(x),\ \norm{\cdot}$ & Derivative and its Riemannian operator norm. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:norm]{p.~\pageref*{n:norm}}\\
+$\text{Lyapunov exponents}$ & Exponential growth rates of the singular values, repeated according to multiplicity. & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:norm]{p.~\pageref*{n:norm}}\\
+$x,\ y,\ N$ & Two starting points and a positive integer duration. & \hyperref[sec:count]{\S\ref*{sec:count}} & \hyperref[n:endpoints]{p.~\pageref*{n:endpoints}}\\
+$E_N(x,y)$ & Larger distance at times zero and $N$. & \hyperref[sec:count]{\S\ref*{sec:count}} & \hyperref[n:endpoints]{p.~\pageref*{n:endpoints}}\\
+$F^N$ & The map taking a starting point to the final endpoint. & \hyperref[sec:count]{\S\ref*{sec:count}} & \hyperref[n:endpoints]{p.~\pageref*{n:endpoints}}\\
+$d_N(x,y)$ & Largest distance at matching integer times before $N$. & \hyperref[sec:count]{\S\ref*{sec:count}} & \hyperref[n:endpoints]{p.~\pageref*{n:endpoints}}\\
+$\varepsilon,\ s_N(\varepsilon)$ & Resolution and largest size of a separated family. & \hyperref[sec:count]{\S\ref*{sec:count}} & \hyperref[n:sep]{p.~\pageref*{n:sep}}\\
+$h_{\rm top}(F),\ \log$ & Topological entropy of the time-one map and natural logarithm. & \hyperref[sec:count]{\S\ref*{sec:count}} & \hyperref[n:sep]{p.~\pageref*{n:sep}}\\
+$A_g,\ \alpha_g$ & Coefficient and exponent in the endpoint bound for an individual observable. & \hyperref[sec:count]{\S\ref*{sec:count}} & \hyperref[n:vary]{p.~\pageref*{n:vary}}\\
+$C_\varepsilon$ & Positive constant allowed to depend also on the resolution. & \hyperref[sec:count]{\S\ref*{sec:count}} & \hyperref[n:Ceps]{p.~\pageref*{n:Ceps}}\\
+$C^\infty(M)$ & Space of smooth real functions on the manifold. & \hyperref[sec:count]{\S\ref*{sec:count}} & \hyperref[n:norms]{p.~\pageref*{n:norms}}\\
+$\norm{\cdot}_{C^r},\ r$ & Norm measuring derivatives through order $r$ and that order. & \hyperref[sec:count]{\S\ref*{sec:count}} & \hyperref[n:norms]{p.~\pageref*{n:norms}}\\
+$k$ & Integer indexing the closed sets in the category argument. & \hyperref[sec:count]{\S\ref*{sec:count}} & \hyperref[n:norms]{p.~\pageref*{n:norms}}\\
+$C,\ \alpha$ & Generic positive constant and fixed exponent after the category argument. & \hyperref[sec:count]{\S\ref*{sec:count}} & \hyperref[n:uniform]{p.~\pageref*{n:uniform}}\\
+$\Gamma_N(x)$ & Points visited before time $N$ at the allowed times, without order. & \hyperref[sec:count]{\S\ref*{sec:count}} & \hyperref[n:trace]{p.~\pageref*{n:trace}}\\
+$c,\ \rho$ & Generic positive lower constant, which may decrease, and radius for comparing traces. & \hyperref[sec:count]{\S\ref*{sec:count}} & \hyperref[n:trace]{p.~\pageref*{n:trace}}\\
+$\rho^{r+1}$ & Power of the radius used in the trace estimate. & \hyperref[sec:count]{\S\ref*{sec:count}} & \hyperref[n:trace]{p.~\pageref*{n:trace}}\\
+$z,\ \operatorname{dist}(z,\Gamma_N(x))$ & Point of the second trace and its infimum distance from the first. & \hyperref[sec:count]{\S\ref*{sec:count}} & \hyperref[n:trace]{p.~\pageref*{n:trace}}\\
+$V$ & Upper bound of at least one on the speed of the flow. & \hyperref[sec:count]{\S\ref*{sec:count}} & \hyperref[n:speed]{p.~\pageref*{n:speed}}\\
+$L$ & Integer block length. & \hyperref[sec:count]{\S\ref*{sec:count}} & \hyperref[n:block]{p.~\pageref*{n:block}}\\
+$B,\ \Lip(F)$ & Lipschitz bound of at least two and the Lipschitz constant of the time-one map. & \hyperref[sec:count]{\S\ref*{sec:count}} & \hyperref[n:block]{p.~\pageref*{n:block}}\\
+$\delta$ & Diameter allowed for a set in the endpoint cover. & \hyperref[sec:count]{\S\ref*{sec:count}} & \hyperref[n:block]{p.~\pageref*{n:block}}\\
+$\lceil N/L\rceil$ & Number of blocks, rounded up to the next integer if necessary. & \hyperref[sec:count]{\S\ref*{sec:count}} & \hyperref[n:blocks]{p.~\pageref*{n:blocks}}\\
+$a,\ t,\ j$ & Start of a block, reference time and offset within the block. & \hyperref[sec:count]{\S\ref*{sec:count}} & \hyperref[n:blocks]{p.~\pageref*{n:blocks}}\\
+$J_t$ & Positive Jacobian of the time-$t$ transformation relative to normalized volume. & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \hyperref[n:jac]{p.~\pageref*{n:jac}}\\
+$X,\ \operatorname{div}_m X$ & Generating vector field and its divergence relative to volume. & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \hyperref[n:jac]{p.~\pageref*{n:jac}}\\
+$g$ & Logarithm of the one-step Jacobian or the divergence for a flow. & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \hyperref[n:jac]{p.~\pageref*{n:jac}}\\
+$\exp$ & Natural exponential function. & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \hyperref[n:jac]{p.~\pageref*{n:jac}}\\
+$h_\mu(F)$ & Measure entropy for the invariant probability. & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \hyperref[n:pesin]{p.~\pageref*{n:pesin}}\\
+$\lambda_i(x),\ i$ & Lyapunov exponent and index counting multiplicities. & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \hyperref[n:pesin]{p.~\pageref*{n:pesin}}\\
+$F^{-1}$ & Inverse of the time-one map. & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \hyperref[n:pesin]{p.~\pageref*{n:pesin}}\\
+$b_t(x)$ & Logarithm of the derivative norm. & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \hyperref[n:growth]{p.~\pageref*{n:growth}}\\
+$s$ & Additional nonnegative duration in the subadditivity inequality. & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \hyperref[n:growth]{p.~\pageref*{n:growth}}\\
+$q,\ s$ & Integer piece length and initial time offset in the subadditive argument. & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \hyperref[n:pieces]{p.~\pageref*{n:pieces}}\\
+$S_N b_q(x)$ & Orbit sum or integral for the continuous log norm over $q$ time units. & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \hyperref[n:mean]{p.~\pageref*{n:mean}}\\
+$b_N,\ b_q$ & Log derivative norms over the whole segment and a fixed piece. & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \hyperref[n:mean]{p.~\pageref*{n:mean}}\\
+$P,\ \beta$ & Power of time and power of the endpoint distance in the polynomial estimate, whose constant is $C$. & \hyperref[sec:match]{\S\ref*{sec:match}} & \hyperref[n:poly]{p.~\pageref*{n:poly}}\\
+$d_0$ & Dimension for covering an orbit segment, equal to the codimension of a flow line in the flow case. & \hyperref[sec:match]{\S\ref*{sec:match}} & \hyperref[n:transverse]{p.~\pageref*{n:transverse}}\\
+$\tau$ & One time step for a map or the uniform short-time cutoff for a flow. & \hyperref[sec:match]{\S\ref*{sec:match}} & \hyperref[n:tau]{p.~\pageref*{n:tau}}\\
+$R$ & Radius of a neighborhood of the orbit segment. & \hyperref[sec:match]{\S\ref*{sec:match}} & \hyperref[n:radius]{p.~\pageref*{n:radius}}\\
+$c_0$ & Small coefficient in the choice of neighborhood radius. & \hyperref[sec:match]{\S\ref*{sec:match}} & \hyperref[n:small]{p.~\pageref*{n:small}}\\
+$\Delta_N,\ c_1$ & Lower bound for a return between the cutoff and time $N+1$, and its positive coefficient. & \hyperref[sec:match]{\S\ref*{sec:match}} & \hyperref[n:gap]{p.~\pageref*{n:gap}}\\
+$\rho,\ C_1$ & Matching radius and the sufficiently large coefficient in its definition. & \hyperref[sec:match]{\S\ref*{sec:match}} & \hyperref[n:matchscale]{p.~\pageref*{n:matchscale}}\\
+$s_j,\ j$ & Time on the reference orbit matched to the integer time on the other orbit, and that integer. & \hyperref[sec:match]{\S\ref*{sec:match}} & \hyperref[n:match]{p.~\pageref*{n:match}}\\
+$\omega,\ K$ & Nondecreasing modulus and the arbitrary power of the logarithm it beats. & \hyperref[sec:count]{\S\ref*{sec:count}} & \hyperref[n:modulus]{p.~\pageref*{n:modulus}}\\
+$\eta,\ \Lambda$ & Small exponential rate of the cover and large block length factor. & \hyperref[sec:count]{\S\ref*{sec:count}} & \hyperref[n:Lambda]{p.~\pageref*{n:Lambda}}\\
+$K_g,\ \operatorname{diam}M$ & Bound for the oscillation of the sums in the corollary, and diameter of the manifold. & \hyperref[sec:count]{\S\ref*{sec:count}} & \hyperref[n:Kg]{p.~\pageref*{n:Kg}}\\
+$p$ & Positive exponent in the integral bound for the derivative. & \hyperref[sec:open]{\S\ref*{sec:open}} & \hyperref[n:p]{p.~\pageref*{n:p}}\\
+\end{longtable}
+\endgroup
+\end{document}
